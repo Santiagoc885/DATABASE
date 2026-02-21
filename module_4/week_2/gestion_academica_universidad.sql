@@ -181,7 +181,6 @@ SELECT
     e.nombre_completo AS estudiante,
     c.nombre AS curso,
     d.nombre_completo AS docente,
-    c.semestre,
     i.calificacion_final
 FROM inscripciones i
 JOIN estudiantes e ON i.id_estudiante = e.id_estudiante
