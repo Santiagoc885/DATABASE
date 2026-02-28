@@ -1,0 +1,268 @@
+
+//coleccion usuarios
+
+db.usuarios.insertMany([
+  {
+    _id: ObjectId(),
+    nombre: "Ana Garcia",
+    email: "ana.garcia@email.com",
+    edad: 28,
+    plan: "premium",
+    fecha_registro: new Date("2023-05-01")
+  },
+  {
+    _id: ObjectId(),
+    nombre: "Carlos Lopez",
+    email: "carlos.lopez@email.com",
+    edad: 35,
+    plan: "basico",
+    fecha_registro: new Date("2024-01-15")
+  },
+  {
+    _id: ObjectId(),
+    nombre: "Maria Rodriguez",
+    email: "maria.rodriguez@email.com",
+    edad: 22,
+    plan: "premium",
+    fecha_registro: new Date("2023-09-20")
+  },
+  {
+    _id: ObjectId(),
+    nombre: "Juan Perez",
+    email: "juan.perez@email.com",
+    edad: 45,
+    plan: "familiar",
+    fecha_registro: new Date("2022-03-10")
+  },
+  {
+    _id: ObjectId(),
+    nombre: "Laura Martinez",
+    email: "laura.martinez@email.com",
+    edad: 30,
+    plan: "premium",
+    fecha_registro: new Date("2025-01-01")
+  }
+]);
+
+---------------------
+
+db.peliculas.insertMany([
+  {
+    _id: "p1",
+    titulo: "Interestelar",
+    genero: ["ciencia ficción", "drama"],
+    duracion_min: 169,
+    anio: 2014,
+    calificacion_promedio: 8.6,
+    idioma: "inglés",
+    disponible: true
+  },
+  {
+    _id: "p2",
+    titulo: "El Laberinto del Fauno",
+    genero: ["fantasía", "drama"],
+    duracion_min: 118,
+    anio: 2006,
+    calificacion_promedio: 8.2,
+    idioma: "español",
+    disponible: true
+  },
+  {
+    _id: "p3",
+    titulo: "Parasite",
+    genero: ["thriller", "drama"],
+    duracion_min: 132,
+    anio: 2019,
+    calificacion_promedio: 8.5,
+    idioma: "coreano",
+    disponible: true
+  },
+  {
+    _id: "p4",
+    titulo: "Mad Max: Fury Road",
+    genero: ["acción", "ciencia ficción"],
+    duracion_min: 120,
+    anio: 2015,
+    calificacion_promedio: 8.1,
+    idioma: "inglés",
+    disponible: true
+  },
+  {
+    _id: "p5",
+    titulo: "La La Land",
+    genero: ["romance", "musical"],
+    duracion_min: 128,
+    anio: 2016,
+    calificacion_promedio: 8.0,
+    idioma: "inglés",
+    disponible: true
+  },
+  {
+    _id: "p6",
+    titulo: "El Gran Dictador",
+    genero: ["comedia", "drama"],
+    duracion_min: 124,
+    anio: 1940,
+    calificacion_promedio: 8.4,
+    idioma: "inglés",
+    disponible: false
+  }
+]);
+
+//Colección: series
+
+db.series.insertMany([
+  {
+    _id: "s1",
+    titulo: "Breaking Bad",
+    genero: ["drama", "crimen"],
+    temporadas: 5,
+    episodios_total: 62,
+    anio_inicio: 2008,
+    anio_fin: 2013,
+    calificacion_promedio: 9.5,
+    disponible: true
+  },
+  {
+    _id: "s2",
+    titulo: "Dark",
+    genero: ["ciencia ficcion", "misterio"],
+    temporadas: 3,
+    episodios_total: 26,
+    anio_inicio: 2017,
+    anio_fin: 2020,
+    calificacion_promedio: 8.8,
+    disponible: true
+  },
+  {
+    _id: "s3",
+    titulo: "Chernobyl",
+    genero: ["drama", "historia"],
+    temporadas: 1,
+    episodios_total: 5,
+    anio_inicio: 2019,
+    anio_fin: 2019,
+    calificacion_promedio: 9.4,
+    disponible: true
+  }
+]);
+
+
+//Colección: valoraciones
+
+db.valoraciones.insertMany([
+  {
+    usuario_email: "ana.garcia@email.com",
+    contenido_id: "p1",
+    tipo: "pelicula",
+    puntuacion: 9,
+    reseña: "Una obra maestra del cine moderno. Nolan en su máximo esplendor.",
+    fecha: new Date("2024-11-11")
+  },
+  {
+    usuario_email: "ana.garcia@email.com",
+    contenido_id: "p2",
+    tipo: "pelicula",
+    puntuacion: 8,
+    reseña: "Visualmente impresionante, historia muy emotiva.",
+    fecha: new Date("2024-12-02")
+  },
+  {
+    usuario_email: "carlos.lopez@email.com",
+    contenido_id: "p1",
+    tipo: "pelicula",
+    puntuacion: 7,
+    reseña: "Buena pelicula, aunque algo larga.",
+    fecha: new Date("2025-01-21")
+  },
+  {
+    usuario_email: "maria.rodriguez@email.com",
+    contenido_id: "s1",
+    tipo: "serie",
+    puntuacion: 10,
+    reseña: "La mejor serie que he visto. Cada episodio es una obra de arte.",
+    fecha: new Date("2024-10-20")
+  }
+]);
+
+
+//Colección: listas
+
+db.listas.insertMany([
+  {
+    nombre: "Mis favoritas",
+    usuario_email: "ana.garcia@email.com",
+    contenidos: ["p1", "p3", "s1"],
+    publica: true,
+    creada_el: new Date("2025-01-01")
+  },
+  {
+    nombre: "Pendientes",
+    usuario_email: "carlos.lopez@email.com",
+    contenidos: ["s2", "s3", "p6"],
+    publica: false,
+    creada_el: new Date("2025-02-10")
+  }
+]);
+
+
+//Películas con duración > 120 min
+
+
+db.peliculas.find(
+  { duracion_min: { $gt: 120 } },
+  { titulo: 1, duracion_min: 1, genero: 1, _id: 0 }
+);
+
+
+
+//Películas de ciencia ficción O drama
+
+db.peliculas.find(
+  { genero: { $in: ["ciencia ficción", "drama"] } },
+  { titulo: 1, genero: 1, _id: 0 }
+);
+
+
+//Series con calificación >= 9 
+db.series.find(
+  { calificacion_promedio: { $gte: 9 } },
+  { titulo: 1, calificacion_promedio: 1, _id: 0 }
+);
+
+//Películas cuyo título contiene "La" (regex, case-insensitive)
+
+db.peliculas.find(
+  { titulo: { $regex: /la/i } },
+  { titulo: 1, _id: 0 }
+);
+
+
+
+//Actualizar calificación de una película
+
+db.peliculas.updateOne(
+  { _id: "p1" },
+  { $set: { calificacion_promedio: 8.7 } }
+);
+
+
+// Marcar película como no disponible (updateMany)
+
+db.peliculas.updateMany(
+  { anio: { $lt: 2000 } },
+  { $set: { disponible: false } }
+);
+
+
+//Eliminar una valoración específica
+
+db.valoraciones.deleteOne(
+  { usuario_email: "carlos.lopez@email.com", contenido_id: "p1" }
+);
+
+// Eliminar listas privadas sin contenido 
+
+db.listas.deleteMany(
+  { publica: false, contenidos: { $size: 0 } }
+);
